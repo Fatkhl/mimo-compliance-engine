@@ -1,0 +1,33 @@
+# MiMo Compliance Engine Configuration
+
+mimo:
+  model: "mimo-7b-reasoning"
+  base_url: "https://api.mimo.xiaomi.com/v1"
+  max_tokens: 8192
+  temperature: 0.1
+
+compliance:
+  frameworks:
+    - gdpr
+    - kyc_aml
+    - mica
+    - dora
+    - sox
+    - pci_dss
+    - iso_27001
+    - hipaa
+
+monitoring:
+  enabled: true
+  interval_seconds: 300
+  alert_threshold: 0.7
+
+reporting:
+  formats:
+    - json
+    - markdown
+  output_dir: "./reports"
+
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
